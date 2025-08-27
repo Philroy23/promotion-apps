@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Suivi Quotidien Promotrices</title>
+    <meta name="description" content="Application de suivi quotidien pour promotrices - PWA">
+    <meta name="theme-color" content="#2196F3">
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icons/icon-192x192.png">
+    <link rel="apple-touch-icon" href="icons/icon-192x192.png">
+    <link rel="stylesheet" href="styles.css">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+</head>
+<body>
+    <div id="app">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1><i class="fas fa-chart-line"></i> Suivi Promotrices</h1>
+                <div class="header-actions">
+                    <button id="syncBtn" class="btn btn-secondary" title="Synchroniser">
+                        <i class="fas fa-sync-alt"></i>
+                    </button>
+                    <button id="adminBtn" class="btn btn-primary" title="Administration">
+                        <i class="fas fa-cog"></i>
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Navigation -->
+        <nav class="nav-tabs">
+            <button class="nav-tab active" data-tab="saisie">
+                <i class="fas fa-edit"></i> Saisie Quotidienne
+            </button>
+            <button class="nav-tab" data-tab="historique">
+                <i class="fas fa-history"></i> Historique
+            </button>
+            <button class="nav-tab" data-tab="statistiques">
+                <i class="fas fa-chart-bar"></i> Statistiques
+            </button>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Saisie Quotidienne -->
+            <section id="saisie" class="tab-content active">
+                <div class="form-container">
+                    <h2><i class="fas fa-edit"></i> Saisie Quotidienne</h2>
+                    
+                    <form id="saisieForm" class="form">
+                        <!-- Informations Promotrice -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-user"></i> Informations Promotrice</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nomPromotrice">Nom de la Promotrice *</label>
+                                    <input type="text" id="nomPromotrice" name="nomPromotrice" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="dateVisite">Date de Visite *</label>
+                                    <input type="date" id="dateVisite" name="dateVisite" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Informations Magasin -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-store"></i> Informations Magasin</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="nomMagasin">Nom du Magasin *</label>
+                                    <input type="text" id="nomMagasin" name="nomMagasin" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="adresseMagasin">Adresse</label>
+                                    <input type="text" id="adresseMagasin" name="adresseMagasin">
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="heureArrivee">Heure d'Arrivée *</label>
+                                    <input type="time" id="heureArrivee" name="heureArrivee" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="heureDepart">Heure de Départ *</label>
+                                    <input type="time" id="heureDepart" name="heureDepart" required>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Gestion des Stocks -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-boxes"></i> Gestion des Stocks</h3>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="stockDepart">Stock de Départ *</label>
+                                    <input type="number" id="stockDepart" name="stockDepart" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="ventes">Ventes *</label>
+                                    <input type="number" id="ventes" name="ventes" min="0" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="stockRestant">Stock Restant</label>
+                                    <input type="number" id="stockRestant" name="stockRestant" readonly>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Gadgets Distribués -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-gift"></i> Gadgets Distribués</h3>
+                            <div class="gadgets-container">
+                                <div class="gadget-item">
+                                    <label for="stylos">Stylos</label>
+                                    <input type="number" id="stylos" name="stylos" min="0" value="0">
+                                </div>
+                                <div class="gadget-item">
+                                    <label for="porteCles">Porte-clés</label>
+                                    <input type="number" id="porteCles" name="porteCles" min="0" value="0">
+                                </div>
+                                <div class="gadget-item">
+                                    <label for="magnets">Magnets</label>
+                                    <input type="number" id="magnets" name="magnets" min="0" value="0">
+                                </div>
+                                <div class="gadget-item">
+                                    <label for="autres">Autres</label>
+                                    <input type="number" id="autres" name="autres" min="0" value="0">
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Observations -->
+                        <div class="form-section">
+                            <h3><i class="fas fa-comment"></i> Observations</h3>
+                            <div class="form-group">
+                                <label for="observations">Notes et Observations</label>
+                                <textarea id="observations" name="observations" rows="3" placeholder="Ajoutez vos observations..."></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Boutons d'action -->
+                        <div class="form-actions">
+                            <button type="button" id="resetBtn" class="btn btn-secondary">
+                                <i class="fas fa-undo"></i> Réinitialiser
+                            </button>
+                            <button type="submit" class="btn btn-primary">
+                                <i class="fas fa-save"></i> Enregistrer
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </section>
+
+            <!-- Historique -->
+            <section id="historique" class="tab-content">
+                <div class="historique-container">
+                    <h2><i class="fas fa-history"></i> Historique des Visites</h2>
+                    <div class="filtres">
+                        <div class="filtre-groupe">
+                            <label for="filtreDate">Filtrer par date:</label>
+                            <input type="date" id="filtreDate">
+                        </div>
+                        <div class="filtre-groupe">
+                            <label for="filtrePromotrice">Filtrer par promotrice:</label>
+                            <select id="filtrePromotrice">
+                                <option value="">Toutes</option>
+                            </select>
+                        </div>
+                        <button id="appliquerFiltres" class="btn btn-secondary">Appliquer</button>
+                    </div>
+                    <div id="historiqueListe" class="historique-liste"></div>
+                </div>
+            </section>
+
+            <!-- Statistiques -->
+            <section id="statistiques" class="tab-content">
+                <div class="stats-container">
+                    <h2><i class="fas fa-chart-bar"></i> Statistiques</h2>
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-users"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Promotrices Actives</h3>
+                                <p id="promotricesActives">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-store"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Magasins Visités</h3>
+                                <p id="magasinsVisites">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-shopping-cart"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Ventes Totales</h3>
+                                <p id="ventesTotales">0</p>
+                            </div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-icon">
+                                <i class="fas fa-gift"></i>
+                            </div>
+                            <div class="stat-content">
+                                <h3>Gadgets Distribués</h3>
+                                <p id="gadgetsDistribues">0</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="chart-container">
+                        <canvas id="ventesChart"></canvas>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Modal Administration -->
+        <div id="adminModal" class="modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h2><i class="fas fa-cog"></i> Administration</h2>
+                    <span class="close">&times;</span>
+                </div>
+                <div class="modal-body">
+                    <div class="admin-tabs">
+                        <button class="admin-tab active" data-admin-tab="gestion">Gestion</button>
+                        <button class="admin-tab" data-admin-tab="export">Export/Import</button>
+                        <button class="admin-tab" data-admin-tab="parametres">Paramètres</button>
+                    </div>
+                    
+                    <div class="admin-content">
+                        <div id="gestion" class="admin-tab-content active">
+                            <h3>Gestion des Gadgets</h3>
+                            <div class="gadget-management">
+                                <div class="gadget-input">
+                                    <input type="text" id="nouveauGadget" placeholder="Nouveau gadget">
+                                    <button id="ajouterGadget" class="btn btn-primary">Ajouter</button>
+                                </div>
+                                <div id="listeGadgets" class="liste-gadgets"></div>
+                            </div>
+                        </div>
+                        
+                        <div id="export" class="admin-tab-content">
+                            <h3>Export/Import des Données</h3>
+                            <div class="export-actions">
+                                <button id="exporterDonnees" class="btn btn-primary">
+                                    <i class="fas fa-download"></i> Exporter
+                                </button>
+                                <button id="importerDonnees" class="btn btn-secondary">
+                                    <i class="fas fa-upload"></i> Importer
+                                </button>
+                                <input type="file" id="fichierImport" accept=".json" style="display: none;">
+                            </div>
+                        </div>
+                        
+                        <div id="parametres" class="admin-tab-content">
+                            <h3>Paramètres</h3>
+                            <div class="parametre">
+                                <label>
+                                    <input type="checkbox" id="autoSync"> Synchronisation automatique
+                                </label>
+                            </div>
+                            <div class="parametre">
+                                <label>
+                                    <input type="checkbox" id="notifications"> Notifications
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Toast Notifications -->
+        <div id="toast" class="toast"></div>
+    </div>
+
+    <!-- Service Worker Registration -->
+    <script src="app.js"></script>
+    <script>
+        // Enregistrement du Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('sw.js')
+                    .then(registration => {
+                        console.log('SW enregistré:', registration);
+                    })
+                    .catch(error => {
+                        console.log('SW échec:', error);
+                    });
+            });
+        }
+    </script>
+</body>
+</html>

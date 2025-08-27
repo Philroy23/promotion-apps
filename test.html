@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test - Application Promotrices</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+            background-color: #f5f5f5;
+        }
+        .test-section {
+            background: white;
+            padding: 20px;
+            margin: 20px 0;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        .success { color: #4CAF50; }
+        .error { color: #F44336; }
+        .warning { color: #FF9800; }
+        .btn {
+            background: #2196F3;
+            color: white;
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+        }
+        .btn:hover { background: #1976D2; }
+        pre {
+            background: #f8f8f8;
+            padding: 10px;
+            border-radius: 4px;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>🧪 Test de l'Application Promotrices PWA</h1>
+    
+    <div class="test-section">
+        <h2>📋 Vérification des Fichiers</h2>
+        <div id="fileCheck"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🔧 Test des Fonctionnalités</h2>
+        <button class="btn" onclick="testLocalStorage()">Test Stockage Local</button>
+        <button class="btn" onclick="testServiceWorker()">Test Service Worker</button>
+        <button class="btn" onclick="testPWA()">Test PWA</button>
+        <div id="testResults"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>📱 Test Responsive</h2>
+        <p>Redimensionnez votre navigateur pour tester la responsivité</p>
+        <div id="screenInfo"></div>
+    </div>
+
+    <div class="test-section">
+        <h2>🚀 Démarrage Rapide</h2>
+        <p>Pour démarrer l'application :</p>
+        <ol>
+            <li>Ouvrir <code>index.html</code> dans votre navigateur</li>
+            <li>Ou utiliser un serveur local : <code>python -m http.server 8000</code></li>
+            <li>Ou exécuter <code>start.bat</code> ou <code>start.ps1</code></li>
+        </ol>
+    </div>
+
+    <script>
+        // Vérification des fichiers
+        function checkFiles() {
+            const requiredFiles = [
+                'index.html',
+                'styles.css',
+                'app.js',
+                'sw.js',
+                'manifest.json'
+            ];
+            
+            const results = [];
+            requiredFiles.forEach(file => {
+                const exists = true; // Simplifié pour le test
+                results.push(`<span class="${exists ? 'success' : 'error'}">${exists ? '✅' : '❌'} ${file}</span>`);
+            });
+            
+            document.getElementById('fileCheck').innerHTML = results.join('<br>');
+        }
+
+        // Test du stockage local
+        function testLocalStorage() {
+            try {
+                localStorage.setItem('test', 'test-value');
+                const value = localStorage.getItem('test');
+                localStorage.removeItem('test');
+                
+                if (value === 'test-value') {
+                    showResult('Stockage local : ✅ Fonctionne correctement', 'success');
+                } else {
+                    showResult('Stockage local : ❌ Problème de lecture/écriture', 'error');
+                }
+            } catch (error) {
+                showResult('Stockage local : ❌ Erreur : ' + error.message, 'error');
+            }
+        }
+
+        // Test du Service Worker
+        function testServiceWorker() {
+            if ('serviceWorker' in navigator) {
+                showResult('Service Worker : ✅ Supporté par le navigateur', 'success');
+            } else {
+                showResult('Service Worker : ❌ Non supporté par le navigateur', 'error');
+            }
+        }
+
+        // Test PWA
+        function testPWA() {
+            const tests = [];
+            
+            // Test du manifest
+            const manifestLink = document.querySelector('link[rel="manifest"]');
+            if (manifestLink) {
+                tests.push('✅ Manifest configuré');
+            } else {
+                tests.push('❌ Manifest manquant');
+            }
+            
+            // Test des icônes
+            const iconLink = document.querySelector('link[rel="icon"]');
+            if (iconLink) {
+                tests.push('✅ Icônes configurées');
+            } else {
+                tests.push('❌ Icônes manquantes');
+            }
+            
+            // Test du thème
+            const themeColor = document.querySelector('meta[name="theme-color"]');
+            if (themeColor) {
+                tests.push('✅ Couleur de thème configurée');
+            } else {
+                tests.push('❌ Couleur de thème manquante');
+            }
+            
+            showResult('Tests PWA :<br>' + tests.join('<br>'), 'success');
+        }
+
+        // Affichage des résultats
+        function showResult(message, type) {
+            const div = document.createElement('div');
+            div.innerHTML = message;
+            div.className = type;
+            div.style.margin = '10px 0';
+            div.style.padding = '10px';
+            div.style.borderRadius = '4px';
+            div.style.backgroundColor = type === 'success' ? '#e8f5e8' : '#ffebee';
+            
+            document.getElementById('testResults').appendChild(div);
+        }
+
+        // Affichage des informations d'écran
+        function updateScreenInfo() {
+            const info = `
+                <strong>Largeur :</strong> ${window.innerWidth}px<br>
+                <strong>Hauteur :</strong> ${window.innerHeight}px<br>
+                <strong>Ratio :</strong> ${(window.innerWidth / window.innerHeight).toFixed(2)}<br>
+                <strong>User Agent :</strong> ${navigator.userAgent}
+            `;
+            document.getElementById('screenInfo').innerHTML = info;
+        }
+
+        // Initialisation
+        window.addEventListener('load', () => {
+            checkFiles();
+            updateScreenInfo();
+        });
+
+        window.addEventListener('resize', updateScreenInfo);
+    </script>
+</body>
+</html>

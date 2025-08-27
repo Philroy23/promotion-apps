@@ -1,0 +1,61 @@
+{
+  "name": "promotrice-app",
+  "version": "1.0.0",
+  "description": "Application de suivi quotidien pour promotrices - PWA",
+  "main": "index.html",
+  "scripts": {
+    "start": "http-server . -p 8080 -c-1",
+    "dev": "http-server . -p 8080 -c-1 --cors",
+    "build": "echo 'Build completed - PWA ready for deployment'",
+    "deploy": "echo 'Deploy to your web server'",
+    "test": "echo 'No tests specified'",
+    "lint": "echo 'No linter specified'"
+  },
+  "keywords": [
+    "pwa",
+    "promotrices",
+    "suivi",
+    "quotidien",
+    "offline",
+    "progressive-web-app",
+    "business",
+    "productivity"
+  ],
+  "author": "Votre Nom",
+  "license": "MIT",
+  "devDependencies": {
+    "http-server": "^14.1.1"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/votre-username/promotrice-app.git"
+  },
+  "bugs": {
+    "url": "https://github.com/votre-username/promotrice-app/issues"
+  },
+  "homepage": "https://github.com/votre-username/promotrice-app#readme",
+  "pwa": {
+    "name": "Suivi Quotidien Promotrices",
+    "short_name": "Promotrices",
+    "description": "Application de suivi quotidien pour promotrices",
+    "start_url": "/",
+    "display": "standalone",
+    "background_color": "#FAFAFA",
+    "theme_color": "#2196F3",
+    "icons": [
+      {
+        "src": "icons/icon-192x192.png",
+        "sizes": "192x192",
+        "type": "image/png"
+      },
+      {
+        "src": "icons/icon-512x512.png",
+        "sizes": "512x512",
+        "type": "image/png"
+      }
+    ]
+  }
+}

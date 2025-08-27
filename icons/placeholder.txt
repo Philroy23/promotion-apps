@@ -1,0 +1,35 @@
+ICÔNES REQUISES POUR L'APPLICATION PWA
+
+Pour que votre application PWA fonctionne correctement, vous devez créer les icônes suivantes :
+
+TAILLES OBLIGATOIRES :
+- icon-192x192.png (192x192 pixels)
+- icon-512x512.png (512x512 pixels)
+
+TAILLES RECOMMANDÉES :
+- icon-72x72.png (72x72 pixels)
+- icon-96x96.png (96x96 pixels)
+- icon-128x128.png (128x128 pixels)
+- icon-144x144.png (144x144 pixels)
+- icon-152x152.png (152x152 pixels)
+- icon-384x384.png (384x384 pixels)
+
+FORMAT : PNG recommandé
+STYLE : Simple, reconnaissable, cohérent avec votre application
+
+OUTILS POUR CRÉER LES ICÔNES :
+- Canva (gratuit en ligne)
+- Figma (gratuit en ligne)
+- GIMP (gratuit)
+- Inkscape (gratuit)
+- Adobe Photoshop
+- Outils en ligne : favicon.io, realfavicongenerator.net
+
+CONSEILS :
+1. Commencez par créer une icône 512x512 de haute qualité
+2. Redimensionnez-la pour toutes les autres tailles
+3. Gardez le design simple et lisible
+4. Testez sur fond clair et sombre
+5. Vérifiez que l'icône est reconnaissable même en petit
+
+Une fois les icônes créées, supprimez ce fichier placeholder.txt
